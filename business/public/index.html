@@ -126,6 +126,7 @@ img,svg,canvas,video{max-width:100%}
       <div class="cta">
         <a class="btn main" href="#contact"><span class="en">Request an automation</span><span class="ar">اطلب أتمتة لعملك</span></a>
         <a class="btn line" href="https://wa.me/213553579619?text=Hello"><span class="en">Try my live WhatsApp bot</span><span class="ar">جرّب بوت واتساب مباشرة</span></a>
+        <button class="btn line" type="button" onclick="openAssistant()"><span class="en">Ask my AI assistant</span><span class="ar">اسأل مساعدي الذكي</span></button>
       </div>
       <div class="facts">
         <div><strong>24/7</strong><span class="en">replies, no missed clients</span><span class="ar">رد دائم بدون عملاء ضائعين</span></div>
@@ -323,6 +324,31 @@ form.addEventListener('submit', async (e) => {
   }
   send.disabled = false;
 });
+}
+</script>
+<div id="n8n-chat"></div>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+<style>
+:root{--chat--color-primary:#ff5d6c;--chat--color-primary-shade-50:#e2384a;--chat--color-primary-shade-100:#c92d3e;--chat--color-secondary:#0fa58a;--chat--color-secondary-shade-50:#0c8d76;--chat--header--background:#15161a;--chat--header--color:#fff;--chat--border-radius:16px;--chat--window--width:min(400px,calc(100vw - 24px));--chat--window--height:min(600px,calc(100vh - 110px));--chat--message--font-size:15px;--chat--toggle--size:60px}
+.chat-window-wrapper{z-index:60}
+.chat-message{direction:auto;unicode-bidi:plaintext}
+</style>
+<script type="module">
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+createChat({
+  webhookUrl: 'https://n8n-production-ed91895e.up.railway.app/webhook/3566b02e-819e-426f-b384-6e0303bf60c0/chat',
+  target: '#n8n-chat',
+  mode: 'window',
+  showWelcomeScreen: false,
+  loadPreviousSession: false,
+  initialMessages: ['Hi! 👋 I am Yacine\'s AI assistant.', 'مرحبا! اسألني على أي خدمة، بالعربية أو الدارجة أو الفرنسية أو الإنجليزية.'],
+  i18n: { en: { title: 'AI Assistant 🤖', subtitle: 'Answers in seconds, 24/7', footer: '', getStarted: 'New conversation', inputPlaceholder: 'Type your question… / اكتب سؤالك', closeButtonTooltip: 'Close' } }
+});
+</script>
+<script>
+function openAssistant(){
+  const t = document.querySelector('.chat-window-toggle');
+  if (t) { const w = document.querySelector('.chat-window'); if (!w || getComputedStyle(w).display === 'none' || !w.offsetParent) t.click(); }
 }
 </script>
 </body>

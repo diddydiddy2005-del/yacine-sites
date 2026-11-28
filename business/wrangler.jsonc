@@ -1,5 +1,6 @@
 {
   "name": "automation",
+  "account_id": "ac22362bf0bd61017fe078fdbcb59158",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public" }
 }

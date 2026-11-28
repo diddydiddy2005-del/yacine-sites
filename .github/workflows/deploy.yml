@@ -38,7 +38,7 @@ jobs:
         if: steps.sites.outputs.list != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ac22362bf0bd61017fe078fdbcb59158
         run: |
           for d in ${{ steps.sites.outputs.list }}; do
             echo "::group::Deploying $d"

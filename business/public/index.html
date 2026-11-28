@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yacine Daoui · AI Automation</title>
+<meta name="description" content="AI automation with n8n: WhatsApp booking agents, lead qualification, AI assistants for businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident builder, plain words, proof over promises
+   IDEA: an automation canvas; the page itself reads like a workflow of connected nodes
+   PICTURE: a live flow (WhatsApp -> AI agent -> Sheets -> alert) with a moving signal along the wires
+   COLOUR and TYPE: white ground, graphite ink, n8n-like coral accent, mint support; Readex Pro + IBM Plex Sans Arabic
+   LAYOUT: nav, hero with flow canvas, services, two real case studies, process, contact form, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#15161a,#eef0f3);--soft:light-dark(#5a5f6b,#a4aab5);
+--line:light-dark(#e6e7eb,#262830);--panel:light-dark(#f6f6f8,#17181d);--card:light-dark(#ffffff,#15161b);
+--coral:#ff5d6c;--coral-d:light-dark(#e2384a,#ff7a87);--mint:light-dark(#0fa58a,#3ccfb0);--blush:light-dark(#fff0f1,#2a1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden;position:relative;width:100%}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}
+html[lang=en] .ar,html[lang=ar] .en{display:none}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:"Readex Pro";font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--coral);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.links{display:flex;gap:20px;font-size:15px}.links a{text-decoration:none;color:var(--soft)}.links a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:40px;padding:0 14px;font:600 14px "IBM Plex Sans Arabic";cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--coral);color:#fff}.btn.main:hover{background:var(--coral-d)}
+.btn.line{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:focus-visible,.lang:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mint);font-weight:600;margin-bottom:14px}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:15px;color:var(--soft)}.facts strong{display:block;font-family:"Readex Pro";font-size:22px;color:var(--ink)}
+.canvas{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2.5vw,26px);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px;position:relative}
+.nd{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 24px rgba(20,20,30,.07)}
+.nd .t{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.nd .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.nd .ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nd small{display:block;color:var(--soft);font-size:13px;margin-top:6px;line-height:1.45}
+.g{background:#25d366}.c{background:var(--coral)}.s{background:#1fa463}.b{background:#2aa1df}
+.wire{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.wire path{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:6 6;opacity:.55}
+.dot{fill:var(--coral)}
+.chat{margin-top:18px;display:grid;gap:8px}
+.bub{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;background:var(--card);border:1px solid var(--line)}
+.bub.me{justify-self:end;background:#dcf8c6;color:#14301c;border-color:transparent}
+.note{font-size:12px;color:var(--soft);text-align:center;margin-top:10px}
+.sec-head{max-width:720px;margin-bottom:34px}.sec-head p{color:var(--soft);margin-top:12px}
+.alt{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{margin:14px 0 8px}.card p{color:var(--soft);font-size:16px}
+.sq{width:46px;height:46px;border-radius:13px;background:var(--blush);display:grid;place-items:center}
+.sq svg{width:24px;height:24px;fill:none;stroke:var(--coral);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--blush);color:var(--coral-d);margin-top:12px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);margin-bottom:20px}
+.case .num{font-family:"Readex Pro";font-size:14px;color:var(--coral-d);font-weight:600}
+.case h3{font-size:clamp(22px,2.4vw,28px);margin:8px 0 12px}
+.case p{color:var(--soft)}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ticks li{position:relative;padding-inline-start:28px}
+ul.ticks li::before{content:"";position:absolute;inset-inline-start:2px;top:.5em;width:14px;height:8px;border-inline-start:2.5px solid var(--mint);border-bottom:2.5px solid var(--mint);transform:rotate(-45deg)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.stack span{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.case .cta{margin-top:20px}.case .btn{min-height:44px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{border-top:3px solid var(--coral);padding-top:16px}
+.step b{font-family:"Readex Pro";color:var(--coral-d);font-size:15px}
+.step h3{margin:6px 0 6px;font-size:19px}.step p{color:var(--soft);font-size:16px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.contact .lead{margin-top:14px}
+.ways{display:grid;gap:12px;margin-top:24px}
+.way{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none}
+.way .sq{width:40px;height:40px;flex:none}.way small{display:block;color:var(--soft);font-size:13px}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea,select{font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.hp{position:absolute!important;width:1px;height:1px;padding:0;border:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none}
+.msg{font-size:15px;padding:12px 14px;border-radius:12px;display:none}
+.msg.ok{display:block;background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--mint)}
+.msg.err{display:block;background:var(--blush);color:var(--coral-d)}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--soft);font-size:14px}
+footer a{color:var(--soft)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:780px){.hero .wrap,.case,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.grid,.steps,.two{grid-template-columns:minmax(0,1fr)}.flow{gap:26px 14px}.nd small{display:none}}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:420px){body{font-size:16px}h1{font-size:clamp(28px,8.5vw,40px)!important}.band{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.dot{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>Y</i><span class="en">Yacine Daoui</span><span class="ar">ياسين داوي</span></a>
+  <div class="links">
+    <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
+    <a href="#work"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
+    <a href="#process"><span class="en">How I work</span><span class="ar">طريقة العمل</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+  </div>
+  <button class="lang" id="lang" type="button">العربية</button>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><b></b><span class="en">AI automation · n8n · Available for projects</span><span class="ar">أتمتة بالذكاء الاصطناعي · n8n · متاح للمشاريع</span></div>
+      <h1><span class="en">I build AI systems that answer, book and follow up for your business, 24/7</span><span class="ar">أبني أنظمة ذكاء اصطناعي ترد وتحجز وتتابع عملاءك، 24 ساعة</span></h1>
+      <p class="lead"><span class="en">WhatsApp agents that book appointments, lead systems that score and reply in seconds, and the automations that connect your tools, so your team stops doing repetitive work by hand.</span><span class="ar">وكلاء واتساب يحجزون المواعيد، وأنظمة تقيّم العملاء وترد عليهم في ثوانٍ، وربط تلقائي بين أدواتك، حتى يتوقف فريقك عن الأعمال المتكررة.</span></p>
+      <div class="cta">
+        <a class="btn main" href="#contact"><span class="en">Request an automation</span><span class="ar">اطلب أتمتة لعملك</span></a>
+        <a class="btn line" href="https://wa.me/213553579619?text=Hello"><span class="en">Try my live WhatsApp bot</span><span class="ar">جرّب بوت واتساب مباشرة</span></a>
+      </div>
+      <div class="facts">
+        <div><strong>24/7</strong><span class="en">replies, no missed clients</span><span class="ar">رد دائم بدون عملاء ضائعين</span></div>
+        <div><strong class="ltr">AR · FR · EN</strong><span class="en">including Algerian Darija</span><span class="ar">بما فيها الدارجة</span></div>
+        <div><strong><span class="en">Text + voice</span><span class="ar">نص + صوت</span></strong><span class="en">voice notes understood</span><span class="ar">يفهم الرسائل الصوتية</span></div>
+      </div>
+    </div>
+
+    <div class="canvas" aria-label="Automation workflow example">
+      <div class="flow" id="flow">
+        <svg class="wire" id="wire" aria-hidden="true"></svg>
+        <div class="nd" data-n="0"><div class="t"><span class="ic g"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg></span><span class="en">WhatsApp message</span><span class="ar">رسالة واتساب</span></div><small><span class="en">Text or voice note from a patient</span><span class="ar">نص أو رسالة صوتية من مريض</span></small></div>
+        <div class="nd" data-n="1"><div class="t"><span class="ic c"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01"/></svg></span><span class="en">AI agent</span><span class="ar">الوكيل الذكي</span></div><small><span class="en">Understands, checks free slots, confirms</span><span class="ar">يفهم ويتحقق من المواعيد ويؤكد</span></small></div>
+        <div class="nd" data-n="2"><div class="t"><span class="ic s"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg></span><span class="en">Google Sheets</span><span class="ar">جدول الحجوزات</span></div><small><span class="en">Booking saved, no double booking</span><span class="ar">الحجز محفوظ بدون تكرار</span></small></div>
+        <div class="nd" data-n="3"><div class="t"><span class="ic b"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span><span class="en">Owner alert</span><span class="ar">تنبيه للطبيب</span></div><small><span class="en">Instant notice + 7am daily summary</span><span class="ar">تنبيه فوري + ملخص 7 صباحاً</span></small></div>
+      </div>
+      <div class="chat">
+        <div class="bub me"><span class="en">Hi, can I book a blood test on Sunday?</span><span class="ar">السلام عليكم، نحب ندير تحاليل الدم نهار الأحد</span></div>
+        <div class="bub"><span class="en">Of course! Free slots on Sunday: <b class="ltr">09:00</b> and <b class="ltr">11:00</b>. Which one suits you?</span><span class="ar">أكيد! الأوقات الفارغة الأحد: <b class="ltr">09:00</b> و<b class="ltr">11:00</b>. واش يناسبك؟</span></div>
+      </div>
+      <p class="note"><span class="en">Illustration of a real system I built</span><span class="ar">مثال توضيحي لنظام حقيقي بنيته</span></p>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="en">What I can automate for you</span><span class="ar">ماذا أستطيع أن أؤتمت لك؟</span></h2><p><span class="en">Built with n8n and modern AI models, hosted on your own server, delivered with documentation.</span><span class="ar">مبنية بـ n8n ونماذج ذكاء اصطناعي حديثة، على سيرفر خاص، مع شرح وتوثيق.</span></p></div>
+    <div class="grid">
+      <div class="card"><div class="sq"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg></div><h3><span class="en">WhatsApp booking agent</span><span class="ar">وكيل حجز على واتساب</span></h3><p><span class="en">Books, cancels and reschedules appointments for clinics, salons and studios.</span><span class="ar">يحجز ويلغي ويغيّر المواعيد للعيادات والصالونات والمراكز.</span></p></div>
+      <div class="card"><div class="sq"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div><h3><span class="en">Lead qualification</span><span class="ar">تأهيل العملاء المحتملين</span></h3><p><span class="en">Scores every new lead, replies by email in their language and alerts you about hot ones.</span><span class="ar">يقيّم كل عميل جديد، ويرد عليه بالإيميل بلغته، وينبهك بالعملاء المهمين.</span></p></div>
+      <div class="card"><div class="sq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></div><h3><span class="en">AI customer assistant</span><span class="ar">مساعد ذكي لخدمة العملاء</span></h3><p><span class="en">Answers questions about your business on WhatsApp or Telegram, from your own info.</span><span class="ar">يجاوب عن أسئلة نشاطك على واتساب أو تيليغرام من معلوماتك أنت.</span></p></div>
+      <div class="card"><div class="sq"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div><h3><span class="en">Reports & daily summaries</span><span class="ar">تقارير وملخصات يومية</span></h3><p><span class="en">Your numbers, schedule or orders sent to you every morning, without opening anything.</span><span class="ar">أرقامك ومواعيدك أو طلباتك تصلك كل صباح بدون ما تفتح أي شيء.</span></p></div>
+      <div class="card"><div class="sq"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M3 12h4M17 12h4M12 3v4M12 17v4"/></svg></div><h3><span class="en">Tool integrations</span><span class="ar">ربط الأدوات ببعضها</span></h3><p><span class="en">Forms, Sheets, Gmail, CRMs, Telegram and APIs talking to each other automatically.</span><span class="ar">النماذج والجداول والإيميل وأنظمة العملاء وتيليغرام تتواصل تلقائياً.</span></p></div>
+      <div class="card"><div class="sq"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/></svg></div><h3><span class="en">Setup & care</span><span class="ar">تركيب وصيانة</span></h3><p><span class="en">Private hosting, error alerts and nightly backups so nothing stops silently.</span><span class="ar">استضافة خاصة، وإنذار عند الأخطاء، ونسخ احتياطي كل ليلة.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="en">Projects I built</span><span class="ar">مشاريع بنيتها</span></h2><p><span class="en">Both run in production on my own n8n server. Try the first one yourself.</span><span class="ar">الاثنان يعملان فعلياً على سيرفري الخاص. جرّب الأول بنفسك.</span></p></div>
+
+    <article class="case">
+      <div>
+        <div class="num">01 · <span class="en">Healthcare</span><span class="ar">الصحة</span></div>
+        <h3><span class="en">WhatsApp AI receptionist for clinics</span><span class="ar">موظفة استقبال ذكية للعيادات على واتساب</span></h3>
+        <p><span class="en">"Amina" chats with patients on the clinic's WhatsApp number, books and cancels appointments, and keeps the doctor informed.</span><span class="ar">«أمينة» تكلّم المرضى على رقم واتساب العيادة، تحجز وتلغي المواعيد، وتبقي الطبيب على اطلاع.</span></p>
+        <div class="stack"><span>n8n</span><span>WhatsApp Cloud API</span><span>Gemini</span><span>Google Sheets</span><span>Telegram</span></div>
+        <div class="cta"><a class="btn main" href="https://wa.me/213553579619?text=Hello"><span class="en">Chat with the live bot</span><span class="ar">كلّم البوت مباشرة</span></a></div>
+      </div>
+      <ul class="ticks">
+        <li><span class="en">Replies in Darija, Arabic, French and English</span><span class="ar">يرد بالدارجة والعربية والفرنسية والإنجليزية</span></li>
+        <li><span class="en">Understands voice notes</span><span class="ar">يفهم الرسائل الصوتية</span></li>
+        <li><span class="en">Checks free slots, blocks closed days and double bookings</span><span class="ar">يتحقق من الأوقات الفارغة ويمنع الأيام المغلقة والحجز المزدوج</span></li>
+        <li><span class="en">Patients cancel or change their own appointments</span><span class="ar">المريض يلغي أو يغيّر موعده بنفسه</span></li>
+        <li><span class="en">Private doctor page, instant alerts and a 7am summary</span><span class="ar">صفحة خاصة للطبيب، تنبيه فوري، وملخص الساعة 7</span></li>
+        <li><span class="en">Keeps other patients' data private</span><span class="ar">يحمي خصوصية بيانات المرضى</span></li>
+      </ul>
+    </article>
+
+    <article class="case">
+      <div>
+        <div class="num">02 · <span class="en">Sales</span><span class="ar">المبيعات</span></div>
+        <h3><span class="en">AI lead qualification system</span><span class="ar">نظام ذكي لتأهيل العملاء</span></h3>
+        <p><span class="en">Every request from a website form is scored by AI, answered by email and saved to a CRM sheet. Hot leads reach my phone instantly.</span><span class="ar">كل طلب من نموذج الموقع يقيّمه الذكاء الاصطناعي، ويُرد عليه بالإيميل، ويُحفظ في جدول. والعملاء المهمون يصلون هاتفي فوراً.</span></p>
+        <div class="stack"><span>n8n</span><span>Gemini</span><span>Gmail</span><span>Google Sheets</span><span>Telegram</span></div>
+        <div class="cta">
+          <a class="btn line" href="https://youtube.com/shorts/ocne_b6Fow4"><span class="en">Watch the demo</span><span class="ar">شاهد العرض</span></a>
+          <a class="btn line" href="https://github.com/diddydiddy2005-del/ai-lead-qualification-n8n">GitHub</a>
+        </div>
+      </div>
+      <ul class="ticks">
+        <li><span class="en">Score 1-10 with Hot / Warm / Cold category</span><span class="ar">تقييم من 1 إلى 10 مع تصنيف ساخن / دافئ / بارد</span></li>
+        <li><span class="en">Personal reply in the lead's own language</span><span class="ar">رد شخصي بلغة العميل</span></li>
+        <li><span class="en">Every lead logged automatically</span><span class="ar">كل عميل يُسجَّل تلقائياً</span></li>
+        <li><span class="en">Telegram alert for leads scoring 7+</span><span class="ar">تنبيه تيليغرام للعملاء فوق 7</span></li>
+        <li><span class="en">The form at the bottom of this page uses it</span><span class="ar">النموذج أسفل هذه الصفحة يعمل به</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="band alt" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="en">How we work together</span><span class="ar">كيف نعمل معاً</span></h2></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3><span class="en">Short call</span><span class="ar">مكالمة قصيرة</span></h3><p><span class="en">You explain the repetitive task, I suggest what to automate first.</span><span class="ar">تشرح العمل المتكرر، وأقترح ما نؤتمته أولاً.</span></p></div>
+      <div class="step"><b>02</b><h3><span class="en">Clear plan</span><span class="ar">خطة واضحة</span></h3><p><span class="en">Scope, timeline and price agreed before any work starts.</span><span class="ar">المهام والمدة والسعر متفق عليها قبل البدء.</span></p></div>
+      <div class="step"><b>03</b><h3><span class="en">Build & test</span><span class="ar">بناء واختبار</span></h3><p><span class="en">You try it with real messages before it goes live.</span><span class="ar">تجربه برسائل حقيقية قبل التشغيل.</span></p></div>
+      <div class="step"><b>04</b><h3><span class="en">Launch & support</span><span class="ar">تشغيل ومتابعة</span></h3><p><span class="en">Short training, alerts and backups, and I stay available.</span><span class="ar">تدريب قصير، إنذارات ونسخ احتياطي، وأبقى متاحاً.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span class="en">Tell me what eats your time</span><span class="ar">أخبرني ما الذي يضيّع وقتك</span></h2>
+      <p class="lead"><span class="en">Describe the task and I'll reply with how I would automate it. Usually within 24 hours.</span><span class="ar">صف لي المهمة، وسأرد عليك بكيف أؤتمتها، غالباً خلال 24 ساعة.</span></p>
+      <div class="ways">
+        <a class="way" href="mailto:daouiyacine170@gmail.com"><span class="sq"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Email</b><small class="ltr">daouiyacine170@gmail.com</small></span></a>
+        <a class="way" href="https://wa.me/213553579619?text=Hello"><span class="sq"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg></span><span><b><span class="en">Live demo bot</span><span class="ar">بوت التجربة</span></b><small class="ltr">+213 553 57 96 19</small></span></a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label><span><span class="en">Name</span><span class="ar">الاسم</span></span><input name="name" id="name" autocomplete="name" required></label>
+        <label><span><span class="en">Email</span><span class="ar">البريد الإلكتروني</span></span><input name="email" id="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="two">
+        <label><span><span class="en">Business</span><span class="ar">النشاط / الشركة</span></span><input name="company" id="company" autocomplete="organization"></label>
+        <label><span><span class="en">Service</span><span class="ar">الخدمة</span></span>
+          <select id="service">
+            <option value="WhatsApp booking agent">WhatsApp booking agent / وكيل حجز</option>
+            <option value="Lead qualification">Lead qualification / تأهيل العملاء</option>
+            <option value="AI assistant">AI assistant / مساعد ذكي</option>
+            <option value="Reports">Reports / تقارير</option>
+            <option value="Integration">Integration / ربط أدوات</option>
+            <option value="Other">Other / أخرى</option>
+          </select>
+        </label>
+      </div>
+      <label><span><span class="en">What do you want to automate? (budget and deadline help)</span><span class="ar">ماذا تريد أن تؤتمت؟ (الميزانية والموعد يساعدان)</span></span><textarea name="message" id="message" required></textarea></label>
+      <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn main" type="submit" id="send"><span class="en">Send request</span><span class="ar">أرسل الطلب</span></button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Yacine Daoui · <span class="en">AI Automation · Ouargla, Algeria · Remote worldwide</span><span class="ar">أتمتة بالذكاء الاصطناعي · ورقلة، الجزائر · عن بُعد لكل العالم</span></span>
+  <span><span class="en">Gaming content:</span><span class="ar">محتوى الألعاب:</span> <a href="https://srt-kratos.pages.dev">SRT_KRATOS</a></span>
+</footer>
+
+<script>
+{
+const root = document.documentElement, btn = document.getElementById('lang');
+const setLang = (l) => {
+  root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+  btn.textContent = l === 'ar' ? 'English' : 'العربية';
+  try { localStorage.setItem('yd-lang', l); } catch (e) {}
+  drawWires();
+};
+btn.addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+
+const flow = document.getElementById('flow'), wire = document.getElementById('wire');
+function drawWires() {
+  const nodes = [...flow.querySelectorAll('.nd')];
+  if (nodes.length < 4) return;
+  const fr = flow.getBoundingClientRect();
+  const c = (el, side) => { const r = el.getBoundingClientRect(); const x = side === 'l' ? r.left : side === 'r' ? r.right : r.left + r.width / 2; const y = side === 'b' ? r.bottom : side === 't' ? r.top : r.top + r.height / 2; return [x - fr.left, y - fr.top]; };
+  const rtl = root.dir === 'rtl';
+  const a = c(nodes[0], rtl ? 'l' : 'r'), b = c(nodes[1], rtl ? 'r' : 'l');
+  const d1 = c(nodes[1], 'b'), e1 = c(nodes[3], 't');
+  const f1 = c(nodes[3], rtl ? 'r' : 'l'), g1 = c(nodes[2], rtl ? 'l' : 'r');
+  const p1 = `M${a[0]},${a[1]} C${(a[0]+b[0])/2},${a[1]} ${(a[0]+b[0])/2},${b[1]} ${b[0]},${b[1]}`;
+  const p2 = `M${d1[0]},${d1[1]} C${d1[0]},${(d1[1]+e1[1])/2} ${e1[0]},${(d1[1]+e1[1])/2} ${e1[0]},${e1[1]}`;
+  const p3 = `M${f1[0]},${f1[1]} C${(f1[0]+g1[0])/2},${f1[1]} ${(f1[0]+g1[0])/2},${g1[1]} ${g1[0]},${g1[1]}`;
+  const all = [p1, p2, p3];
+  wire.innerHTML = all.map((p, i) => `<path id="w${i}" d="${p}"/>`).join('') +
+    all.map((p, i) => `<circle class="dot" r="4.5"><animateMotion dur="2.4s" begin="${i * 0.8}s" repeatCount="indefinite" path="${p}"/></circle>`).join('');
+}
+const ro = new ResizeObserver(drawWires); ro.observe(flow);
+
+let saved = 'en';
+try { saved = localStorage.getItem('yd-lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
+setLang(saved);
+
+const form = document.getElementById('f'), msg = document.getElementById('msg'), send = document.getElementById('send');
+const say = (cls, en, ar) => { msg.className = 'msg ' + cls; msg.textContent = root.lang === 'ar' ? ar : en; };
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (document.getElementById('website').value) return;
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const text = document.getElementById('message').value.trim();
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || text.length < 10) {
+    say('err', 'Please add your name, a valid email and a short description.', 'من فضلك أدخل اسمك وبريداً صحيحاً ووصفاً قصيراً.');
+    return;
+  }
+  const data = new URLSearchParams({
+    name, email,
+    company: document.getElementById('company').value.trim() || '-',
+    message: '[' + document.getElementById('service').value + '] ' + text
+  });
+  send.disabled = true;
+  try {
+    await fetch('https://n8n-production-ed91895e.up.railway.app/webhook/new-lead', { method: 'POST', mode: 'no-cors', body: data });
+    form.reset();
+    say('ok', 'Thank you! Your request was sent. Check your email in a few minutes.', 'شكراً! وصل طلبك. تفقّد بريدك خلال دقائق.');
+  } catch (err) {
+    say('err', 'Could not send. Please email me directly.', 'تعذّر الإرسال. راسلني على البريد مباشرة.');
+  }
+  send.disabled = false;
+});
+}
+</script>
+</body>
+</html>

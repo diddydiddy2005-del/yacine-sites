@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15161a">
+<title>AI Assistant</title>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+<style>
+:root{--chat--color-primary:#ff5d6c;--chat--color-primary-shade-50:#e2384a;--chat--color-primary-shade-100:#c92d3e;--chat--color-secondary:#0fa58a;--chat--color-secondary-shade-50:#0c8d76;--chat--header--background:#15161a;--chat--header--color:#fff;--chat--message--font-size:16px;--chat--border-radius:14px}
+html,body{margin:0;height:100%;background:#15161a;font-family:system-ui,-apple-system,sans-serif}
+#n8n-chat{height:100dvh;max-width:760px;margin:0 auto}
+.chat-message{unicode-bidi:plaintext;text-align:start}
+.powered{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:11px;color:#8a8f99;pointer-events:none}
+.powered a{color:#8a8f99;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="n8n-chat"></div>
+<div class="powered">AI assistant by <a href="https://automation.daouiyacine170.workers.dev" target="_blank" rel="noopener">Yacine Daoui</a></div>
+<script type="module">
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+const p = new URLSearchParams(location.search);
+const client = (p.get('c') || 'yacine').toLowerCase().replace(/[^a-z0-9-]/g, '');
+const name = (p.get('n') || 'AI Assistant').slice(0, 60);
+document.title = name + ' · AI Assistant';
+createChat({
+  webhookUrl: 'https://n8n-production-ed91895e.up.railway.app/webhook/741cc84f-412a-4dc5-bee7-210b7a5a8ed3/chat',
+  target: '#n8n-chat',
+  mode: 'fullscreen',
+  showWelcomeScreen: false,
+  loadPreviousSession: false,
+  metadata: { client },
+  initialMessages: ['👋 ' + name, 'Ask me anything · اسألني أي سؤال · Posez votre question'],
+  i18n: { en: { title: name, subtitle: 'AI assistant · 24/7', footer: '', getStarted: 'New conversation', inputPlaceholder: 'Type your question… / اكتب سؤالك', closeButtonTooltip: 'Close' } }
+});
+</script>
+</body>
+</html>

@@ -336,11 +336,12 @@ form.addEventListener('submit', async (e) => {
 <script type="module">
 import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 createChat({
-  webhookUrl: 'https://n8n-production-ed91895e.up.railway.app/webhook/3566b02e-819e-426f-b384-6e0303bf60c0/chat',
+  webhookUrl: 'https://n8n-production-ed91895e.up.railway.app/webhook/741cc84f-412a-4dc5-bee7-210b7a5a8ed3/chat',
   target: '#n8n-chat',
   mode: 'window',
   showWelcomeScreen: false,
   loadPreviousSession: false,
+  metadata: { client: 'yacine' },
   initialMessages: ['Hi! 👋 I am Yacine\'s AI assistant.', 'مرحبا! اسألني على أي خدمة، بالعربية أو الدارجة أو الفرنسية أو الإنجليزية.'],
   i18n: { en: { title: 'AI Assistant 🤖', subtitle: 'Answers in seconds, 24/7', footer: '', getStarted: 'New conversation', inputPlaceholder: 'Type your question… / اكتب سؤالك', closeButtonTooltip: 'Close' } }
 });
